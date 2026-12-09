@@ -12,14 +12,5 @@ export default defineConfig({
   build: {
     target: 'es2021',
     chunkSizeWarningLimit: 900,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          react: ['react', 'react-dom', 'react-router-dom'],
-          mui: ['@mui/material', '@emotion/react', '@emotion/styled'],
-          motion: ['framer-motion'],
-        },
-      },
-    },
   },
 })

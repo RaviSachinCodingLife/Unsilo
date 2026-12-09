@@ -40,22 +40,22 @@ A company's knowledge is stuck in **three silos**: deals on WhatsApp, quotes in 
 
 **Unsilo** connects all three through their **official, read-only APIs**, makes sense of each one, and lets anyone ask plain-English questions across everything.
 
-> 🧾 **No receipts, no answer.** Every answer cites the exact email, document or WhatsApp message it came from. If the data doesn't have it, Unsilo says *"not in the data"* instead of guessing.
+> 🧾 **No receipts, no answer.** Every answer cites the exact email, document or WhatsApp message it came from. If the data doesn't have it, Unsilo says _"not in the data"_ instead of guessing.
 
 ---
 
 ## ✨ Features
 
-| | Feature | What it does |
-|:-:|---|---|
-| 🔎 | **Ask anything** | One search box across WhatsApp, Gmail and Drive, with numbered citations `[S1] [S2]…` |
-| 📅 | **Date-aware search** | Understands "last month", "this week" and more, using a fixed reference date |
-| 📧 | **Gmail triage** | Labels each email **sales / marketing / other**, flags **no reply for 5+ days**, spots **business-critical attachments** |
-| 📁 | **Drive classifier** | Sorts docs into **sales / marketing / verification / office / accounts** with a one-line reason |
-| 💬 | **WhatsApp brain** | Per-group summary, asks, commitments, decisions and action items with owners |
-| 📤 | **One-click export** | Writes `whatsapp_output.json`, `gmail_output.json`, `drive_output.json` |
-| 🛡️ | **Works without AI** | No Gemini key? Keyword rules take over, so the pipeline never breaks |
-| 🔒 | **Privacy first** | Read-only scopes, HMAC-checked webhooks, non-selected groups dropped before storage |
+|     | Feature               | What it does                                                                                                             |
+| :-: | --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 🔎  | **Ask anything**      | One search box across WhatsApp, Gmail and Drive, with numbered citations `[S1] [S2]…`                                    |
+| 📅  | **Date-aware search** | Understands "last month", "this week" and more, using a fixed reference date                                             |
+| 📧  | **Gmail triage**      | Labels each email **sales / marketing / other**, flags **no reply for 5+ days**, spots **business-critical attachments** |
+| 📁  | **Drive classifier**  | Sorts docs into **sales / marketing / verification / office / accounts** with a one-line reason                          |
+| 💬  | **WhatsApp brain**    | Per-group summary, asks, commitments, decisions and action items with owners                                             |
+| 📤  | **One-click export**  | Writes `whatsapp_output.json`, `gmail_output.json`, `drive_output.json`                                                  |
+| 🛡️  | **Works without AI**  | No Gemini key? Keyword rules take over, so the pipeline never breaks                                                     |
+| 🔒  | **Privacy first**     | Read-only scopes, HMAC-checked webhooks, non-selected groups dropped before storage                                      |
 
 ---
 
@@ -64,6 +64,7 @@ A company's knowledge is stuck in **three silos**: deals on WhatsApp, quotes in 
 <div align="center">
 
 ### 🔎 Ask: answers with receipts
+
 <img src="docs/screenshots/ask.png" alt="Ask tab with cited answer" width="90%">
 
 <br><br>
@@ -119,13 +120,13 @@ UI and API run on the **same port**, so there is no separate frontend build. ⚡
 
 ## 🔌 Connect your sources
 
-| Source | Set in `.env` | Then |
-|---|---|---|
-| <img src="https://cdn.simpleicons.org/gmail/EA4335" width="16"> **Gmail + Drive** (OAuth) | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SANDBOX_EMAIL`<br>Redirect URI: `http://localhost:8000/api/oauth/google/callback` | **Sources → Connect Google**, sign in, then **Sync Gmail / Sync Drive** |
-| <img src="https://cdn.simpleicons.org/googledrive/4285F4" width="16"> **Drive** (no OAuth) | `DRIVE_API_KEY` + `DRIVE_FOLDER_ID` of a folder shared as "Anyone with the link" | **Sync Drive** |
-| <img src="https://cdn.simpleicons.org/whatsapp/25D366" width="16"> **WhatsApp** | `WHATSAPP_VERIFY_TOKEN`, `META_APP_SECRET`; group ids or names in `config/selected_groups.json` | `cloudflared tunnel --url http://localhost:8000`, give Meta `https://<tunnel>/api/webhooks/whatsapp` + the verify token |
-| <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" width="16"> **AI answers** | `GEMINI_API_KEY` *(optional)* | Without it, labels use keyword rules and answers list the top cited records |
-| 📅 **Dates** | `REFERENCE_DATE=YYYY-MM-DD` | Used for "unanswered 5+ days" and "last month" |
+| Source                                                                                     | Set in `.env`                                                                                                                  | Then                                                                                                                    |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| <img src="https://cdn.simpleicons.org/gmail/EA4335" width="16"> **Gmail + Drive** (OAuth)  | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SANDBOX_EMAIL`<br>Redirect URI: `http://localhost:8000/api/oauth/google/callback` | **Sources → Connect Google**, sign in, then **Sync Gmail / Sync Drive**                                                 |
+| <img src="https://cdn.simpleicons.org/googledrive/4285F4" width="16"> **Drive** (no OAuth) | `DRIVE_API_KEY` + `DRIVE_FOLDER_ID` of a folder shared as "Anyone with the link"                                               | **Sync Drive**                                                                                                          |
+| <img src="https://cdn.simpleicons.org/whatsapp/25D366" width="16"> **WhatsApp**            | `WHATSAPP_VERIFY_TOKEN`, `META_APP_SECRET`; group ids or names in `config/selected_groups.json`                                | `cloudflared tunnel --url http://localhost:8000`, give Meta `https://<tunnel>/api/webhooks/whatsapp` + the verify token |
+| <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" width="16"> **AI answers**      | `GEMINI_API_KEY` _(optional)_                                                                                                  | Without it, labels use keyword rules and answers list the top cited records                                             |
+| 📅 **Dates**                                                                               | `REFERENCE_DATE=YYYY-MM-DD`                                                                                                    | Used for "unanswered 5+ days" and "last month"                                                                          |
 
 <details>
 <summary>💡 <b>Common gotchas</b></summary>
@@ -156,7 +157,7 @@ flowchart LR
 1. 🔎 Date-aware **BM25 search** picks the most relevant records.
 2. 🏷️ The model only sees those records, numbered `[S1]…[Sn]`, and must cite them.
 3. ✂️ Any citation the model wasn't shown is **dropped by code**.
-4. 🚫 Zero valid citations means *"I don't know, that is not in the data."*
+4. 🚫 Zero valid citations means _"I don't know, that is not in the data."_
 
 ---
 
@@ -189,28 +190,28 @@ unsilo/
 
 Click **Outputs → Write outputs/ files** (or `POST /api/export`):
 
-| File | Contains |
-|---|---|
+| File                      | Contains                                                                                     |
+| ------------------------- | -------------------------------------------------------------------------------------------- |
 | 💬 `whatsapp_output.json` | Selected groups, participants, messages, summary, asks, commitments, decisions, action items |
-| 📧 `gmail_output.json` | Team label + reason, unanswered emails (5+ days), business-critical attachments + reason |
-| 📁 `drive_output.json` | One category per document + a one-line reason |
+| 📧 `gmail_output.json`    | Team label + reason, unanswered emails (5+ days), business-critical attachments + reason     |
+| 📁 `drive_output.json`    | One category per document + a one-line reason                                                |
 
 ---
 
 ## 📡 API
 
-| Method | Path | Purpose |
-|:-:|---|---|
-| ![GET](https://img.shields.io/badge/GET-61affe?style=flat-square) | `/api/health` | AI mode, Google status, counts, reference date |
-| ![GET](https://img.shields.io/badge/GET-61affe?style=flat-square) | `/api/oauth/google/start` · `/callback` | Google sign-in |
-| ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square) | `/api/sync/gmail` · `/api/sync/drive` | Pull and analyse a source |
-| ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square) | `/api/analyse` | Re-run analysis |
-| ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square) | `/api/ask` | `{"question": "..."}` → answer, citations, search details |
-| ![GET](https://img.shields.io/badge/GET-61affe?style=flat-square) | `/api/outputs/{whatsapp,gmail,drive}` | Output preview |
-| ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square) | `/api/export` | Write `outputs/*.json` |
-| ![GET/POST](https://img.shields.io/badge/GET%2FPOST-fca130?style=flat-square) | `/api/webhooks/whatsapp` | Meta verification · events |
-| ![GET](https://img.shields.io/badge/GET-61affe?style=flat-square) | `/api/whatsapp/groups` | Groups with messages and interpretation |
-| ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square) | `/api/whatsapp/participants` | Load participant lists |
+|                                    Method                                     | Path                                    | Purpose                                                   |
+| :---------------------------------------------------------------------------: | --------------------------------------- | --------------------------------------------------------- |
+|       ![GET](https://img.shields.io/badge/GET-61affe?style=flat-square)       | `/api/health`                           | AI mode, Google status, counts, reference date            |
+|       ![GET](https://img.shields.io/badge/GET-61affe?style=flat-square)       | `/api/oauth/google/start` · `/callback` | Google sign-in                                            |
+|      ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square)      | `/api/sync/gmail` · `/api/sync/drive`   | Pull and analyse a source                                 |
+|      ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square)      | `/api/analyse`                          | Re-run analysis                                           |
+|      ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square)      | `/api/ask`                              | `{"question": "..."}` → answer, citations, search details |
+|       ![GET](https://img.shields.io/badge/GET-61affe?style=flat-square)       | `/api/outputs/{whatsapp,gmail,drive}`   | Output preview                                            |
+|      ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square)      | `/api/export`                           | Write `outputs/*.json`                                    |
+| ![GET/POST](https://img.shields.io/badge/GET%2FPOST-fca130?style=flat-square) | `/api/webhooks/whatsapp`                | Meta verification · events                                |
+|       ![GET](https://img.shields.io/badge/GET-61affe?style=flat-square)       | `/api/whatsapp/groups`                  | Groups with messages and interpretation                   |
+|      ![POST](https://img.shields.io/badge/POST-49cc90?style=flat-square)      | `/api/whatsapp/participants`            | Load participant lists                                    |
 
 Example:
 
@@ -251,10 +252,10 @@ pytest -q
 
 ## 🤖 AI usage
 
-| Where | Tool | How |
-|---|---|---|
-| ✍️ Writing code | Claude (Anthropic) | Drafted modules step by step; the team reviewed, ran and tested each part |
-| 🧠 Runtime | Google Gemini | Email labels, attachment criticality, Drive categories, WhatsApp summaries, grounded answers |
+| Where           | Tool               | How                                                                                          |
+| --------------- | ------------------ | -------------------------------------------------------------------------------------------- |
+| ✍️ Writing code | Claude (Anthropic) | Drafted modules step by step; the team reviewed, ran and tested each part                    |
+| 🧠 Runtime      | Google Gemini      | Email labels, attachment criticality, Drive categories, WhatsApp summaries, grounded answers |
 
 See [`AI_USAGE.md`](AI_USAGE.md) for the guard rails.
 
@@ -262,17 +263,23 @@ See [`AI_USAGE.md`](AI_USAGE.md) for the guard rails.
 
 ## 👥 Team
 
-| Member | Owns |
-|---|---|
-| 🛠️ **Raj** | Database, pipeline, export, API routes |
+| Member        | Owns                                               |
+| ------------- | -------------------------------------------------- |
+| 🛠️ **Raj**    | Database, pipeline, export, API routes             |
 | 🔌 **Gaurav** | Connectors (Google OAuth, Gmail, WhatsApp webhook) |
-| 🧠 **Aditya** | Extraction, analysis, search, tests |
-| 🎨 **Sachin** | Frontend, demo, pitch |
+| 🧠 **Aditya** | Extraction, analysis, search, tests                |
+| 🎨 **Sachin** | Frontend, demo, pitch                              |
 
 ---
 
-## Preview
-<video src="Hackton.mp4" alt="Ask tab with cited answer" width="90%">
+## 🎬 Project Demo
+
+<div align="center">
+  <video width="90%" controls>
+    <source src="./Hackton.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
 
 <div align="center">
 

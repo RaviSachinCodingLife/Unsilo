@@ -271,6 +271,9 @@ See [`AI_USAGE.md`](AI_USAGE.md) for the guard rails.
 
 ---
 
+## Preview
+<video src="Hackton.mp4" alt="Ask tab with cited answer" width="90%">
+
 <div align="center">
 
 ### ⭐ If Unsilo saved you three tabs, drop a star!

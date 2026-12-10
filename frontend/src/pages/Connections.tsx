@@ -79,7 +79,7 @@ export default function Connections() {
         <SourceCard delay={0.05} icon={<MailRounded />} title="Gmail" text="Rental enquiries, customer quotes, invoices and supplier conversations."
           count={health?.counts.emails ?? 0} unit="emails indexed" on={!!health?.google_connected} status={health?.google_connected ? 'Connected' : 'Not connected'}>
           <Button variant="contained" fullWidth disabled={!!busy || !health?.google_connected} onClick={() => run('gmail')}>{busy === 'gmail' ? 'Syncing…' : 'Sync now'}</Button>
-          <Button variant="outlined" href="/api/oauth/google/start">{health?.google_connected ? 'Reconnect' : 'Connect'}</Button>
+          <Button variant="outlined" href={`/api/oauth/google/start?return_to=${encodeURIComponent(window.location.origin)}`}>{health?.google_connected ? 'Reconnect' : 'Connect'}</Button>
         </SourceCard>
         <SourceCard delay={0.12} icon={<DescriptionRounded />} title="Google Drive" text="Equipment specs, hire agreements, purchase orders, site photos and videos."
           count={health?.counts.documents ?? 0} unit="files indexed" on={health?.drive_mode !== 'none' && !!health} status={health ? ({ oauth: 'Connected', api_key: 'API key', none: 'Not connected' } as const)[health.drive_mode] : '…'}>

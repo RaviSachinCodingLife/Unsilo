@@ -23,9 +23,10 @@ GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID")
 GOOGLE_CLIENT_SECRET = env("GOOGLE_CLIENT_SECRET")
 GOOGLE_REDIRECT_URI = env("GOOGLE_REDIRECT_URI", "http://localhost:8000/api/oauth/google/callback")
 # Where the browser lands after Google sign-in. In dev that is the React UI (Vite, :5173), not the API on :8000.
-FRONTEND_URL = env("FRONTEND_URL", "http://localhost:5173").rstrip("/")
+FRONTEND_URL = env("FRONTEND_URL", "https://unsilo.vercel.app").rstrip("/")
 SANDBOX_EMAIL = env("SANDBOX_EMAIL").lower()
 DRIVE_API_KEY = env("DRIVE_API_KEY")
+ALLOWED_RETURN_ORIGINS = {o.strip().rstrip("/") for o in env("ALLOWED_RETURN_ORIGINS").split(",") if o.strip()}
 
 
 def _folder_id(raw: str) -> str:

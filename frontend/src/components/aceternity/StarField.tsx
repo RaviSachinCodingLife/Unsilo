@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import Box, { type BoxProps } from "@mui/material/Box";
 
@@ -43,7 +42,7 @@ export default function StarField({
     if (!ctx) return;
 
     const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     let w = 0;
@@ -65,10 +64,7 @@ export default function StarField({
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(
-        420,
-        Math.round(((w * h) / 10000) * density)
-      );
+      const count = Math.min(420, Math.round(((w * h) / 10000) * density));
 
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
@@ -101,8 +97,7 @@ export default function StarField({
           if (s.x > w + 2) s.x = -2;
         }
 
-        const a =
-          0.35 + 0.65 * Math.abs(Math.sin(s.ph + now * s.tw));
+        const a = 0.35 + 0.65 * Math.abs(Math.sin(s.ph + now * s.tw));
 
         ctx.beginPath();
         ctx.fillStyle = `rgba(${color}, ${a * 0.85})`;
@@ -132,23 +127,17 @@ export default function StarField({
             sh.x,
             sh.y,
             sh.x - sh.len,
-            sh.y - sh.len * 0.45
+            sh.y - sh.len * 0.45,
           );
 
-          g.addColorStop(
-            0,
-            `rgba(255, 230, 170, ${sh.life})`
-          );
+          g.addColorStop(0, `rgba(255, 230, 170, ${sh.life})`);
           g.addColorStop(1, "rgba(255, 159, 28, 0)");
 
           ctx.strokeStyle = g;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.moveTo(sh.x, sh.y);
-          ctx.lineTo(
-            sh.x - sh.len,
-            sh.y - sh.len * 0.45
-          );
+          ctx.lineTo(sh.x - sh.len, sh.y - sh.len * 0.45);
           ctx.stroke();
         }
       }
@@ -182,24 +171,21 @@ export default function StarField({
     };
   }, [density, shooting, color]);
 
-return (
-  <Box
-    {...rest}
-    sx={{
-      display: "block",
-      width: "100%",
-      height: "100%",
-      ...sx,
-    }}
-  >
-    <canvas
-      ref={ref}
-      style={{
-        display: "block",
-        width: "100%",
-        height: "100%",
+  return (
+    <Box
+      {...rest}
+      sx={{
+        position: "absolute",
+        inset: 0,
+        overflow: "hidden",
+        pointerEvents: "none",
+        ...sx,
       }}
-    />
-  </Box>
-);
+    >
+      <canvas
+        ref={ref}
+        style={{ display: "block", width: "100%", height: "100%" }}
+      />
+    </Box>
+  );
 }

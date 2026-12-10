@@ -84,14 +84,16 @@ def oauth_start():
 
 @app.get("/api/oauth/google/callback")
 def oauth_callback(code: str = "", state: str = "", error: str = ""):
+    # Send the browser back to the React UI (settings.FRONTEND_URL), never to the API port.
+    home = settings.FRONTEND_URL
     if error or not code:
-        return RedirectResponse(f"/?google_error={quote(error or 'no code returned')}")
+        return RedirectResponse(f"{home}/?google_error={quote(error or 'no code returned')}")
     try:
         google.finish_auth(code, state)
     except Exception as exc:  # show the reason on the page instead of a bare error
         log.warning("Google sign-in failed: %s", exc)
-        return RedirectResponse(f"/?google_error={quote(str(exc)[:200])}")
-    return RedirectResponse("/?google=connected")
+        return RedirectResponse(f"{home}/?google_error={quote(str(exc)[:200])}")
+    return RedirectResponse(f"{home}/?google=connected")
 
 
 @app.post("/api/sync/{source}")

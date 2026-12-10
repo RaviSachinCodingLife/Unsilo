@@ -73,7 +73,7 @@ export default function Overview() {
           background: `radial-gradient(800px 380px at 85% 40%, #1d3b1f55, transparent 60%), linear-gradient(120deg, #1a130a 0%, #111114 55%, #0e1a10 100%)` }}>
         <Spotlight />
         <BackgroundBeams />
-        <StarField density={1.4} />
+        <StarField density={1.4}/>
         <Box sx={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 6, opacity: 0.85 }} className="hazard-stripes" />
         <Stack direction={{ xs: 'column', md: 'row' }} alignItems="center" sx={{ position: 'relative', p: { xs: 2.5, sm: 4, md: 6 }, pb: { xs: 4, md: 6 }, gap: 2 }}>
           <Box sx={{ flex: 1.2, minWidth: 0 }}>

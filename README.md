@@ -113,6 +113,7 @@ uvicorn app.main:app --reload --port 8000
 ```
 
 Open 👉 **http://localhost:8000**
+For see Apis 👉 **http://localhost:8000 or https://unsilo.onrender.com/docs** 
 
 UI and API run on the **same port**, so there is no separate frontend build. ⚡
 
@@ -276,7 +277,7 @@ See [`AI_USAGE.md`](AI_USAGE.md) for the guard rails.
 
 <div align="center">
   <video width="90%" controls>
-    <source src="./Hackton.mp4" type="video/mp4">
+    <source src="/Hackton.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
 </div>

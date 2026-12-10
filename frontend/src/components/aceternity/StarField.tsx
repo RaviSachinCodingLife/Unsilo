@@ -171,21 +171,24 @@ export default function StarField({
     };
   }, [density, shooting, color]);
 
-  return (
-    <Box
-      {...rest}
-      sx={{
-        position: "absolute",
-        inset: 0,
-        overflow: "hidden",
-        pointerEvents: "none",
-        ...sx,
+return (
+  <Box
+    {...rest}
+    sx={{
+      display: "block",
+      width: "100%",
+      height: "100%",
+      ...sx,
+    }}
+  >
+    <canvas
+      ref={ref}
+      style={{
+        display: "block",
+        width: "100%",
+        height: "100%",
       }}
-    >
-      <canvas
-        ref={ref}
-        style={{ display: "block", width: "100%", height: "100%" }}
-      />
-    </Box>
-  );
+    />
+  </Box>
+);
 }
